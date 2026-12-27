@@ -5,9 +5,11 @@ on:
     - cron: '0 12 * * 1'  # every Monday at noon UTC
 
 permissions:
-  contents: write
+  contents: read
 jobs:
   update:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
