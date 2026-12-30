@@ -4,18 +4,22 @@ on:
   schedule:
     - cron: '0 12 * * 1'  # every Monday at noon UTC
 
+permissions:
+  contents: read
 jobs:
   update:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
       - name: Pull latest blog insights
         run: |
           curl -s https://swervincurvin.blogspot.com/feeds/posts/default?alt=rss > experiments/blog_insights.xml
       - name: Commit changes
         run: |
-          git config --global user.name "Cory Miller"
-          git config --global user.email "YOUR_EMAIL@example.com"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add experiments/blog_insights.xml
           git commit -m "Auto-update weekly blog insights"
           git push
